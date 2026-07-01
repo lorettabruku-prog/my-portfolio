@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loretta Ampomah Bruku — Data Analytics Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ────────────────────────────────────────────── */
+    :root {
+      --bg-top:     #0A0E1A;
+      --bg-bot:     #1A0533;
+      --a1:         #6C63FF;
+      --a2:         #00D4FF;
+      --a1r:        108, 99, 255;
+      --a2r:        0, 212, 255;
+      --glass:      rgba(255, 255, 255, 0.05);
+      --gborder:    rgba(108, 99, 255, 0.22);
+      --text:       #F1F5F9;
+      --muted:      #94A3B8;
+      --dim:        #64748B;
+      --ph:         #F59E0B;
+    }
+
+    /* ── Reset ────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── Animated background orbs ─────────────────────────────── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+      top: -140px; left: -100px;
+      animation: floatA 9s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,212,255,0.14) 0%, transparent 70%);
+      bottom: -160px; right: -120px;
+      animation: floatA 11s ease-in-out infinite reverse;
+    }
+    .orb-3 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(108,99,255,0.09) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      animation: floatC 13s ease-in-out infinite;
+    }
+    @keyframes floatA {
+      0%,100% { transform: translateY(0)   scale(1);    }
+      40%      { transform: translateY(-28px) scale(1.03); }
+      70%      { transform: translateY(14px)  scale(0.97); }
+    }
+    @keyframes floatC {
+      0%,100% { transform: translate(-50%,-50%) translateY(0);    }
+      35%     { transform: translate(-50%,-50%) translateY(-22px); }
+      70%     { transform: translate(-50%,-50%) translateY(11px);  }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; }
+    }
+
+    /* ── Shared utilities ─────────────────────────────────────── */
+    .z1 { position: relative; z-index: 1; }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--gborder);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.32);
+    }
+
+    .grad-text {
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    section { padding: 104px 0; }
+
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: var(--a2);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .sec-heading {
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 52px;
+      line-height: 1.15;
+    }
+
+    .placeholder { color: var(--ph); }
+
+    /* ── Fade-up on scroll ────────────────────────────────────── */
+    .fu {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fu.vis { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fu { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════════════════════ */
+    nav.topnav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 80;
+      background: rgba(10,14,26,0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(108,99,255,0.14);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-pill {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .logo-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); border-color: var(--a1); }
+
+    /* Burger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .burger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* Drawer */
+    .drawer-mask {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 90;
+    }
+    .drawer-mask.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0;
+      width: 260px; height: 100vh;
+      background: rgba(10,14,26,0.97);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid var(--gborder);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      padding: 80px 32px 40px;
+      gap: 4px;
+      transform: translateX(100%);
+      transition: transform 0.33s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color 0.2s;
+    }
+    .drawer a:hover { color: var(--a1); }
+    .drawer-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: none; border: none;
+      color: var(--muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .drawer-close:hover { color: var(--text); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       HERO — TERMINAL LAYOUT
+    ══════════════════════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Left */
+    .h-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      color: var(--a2);
+      margin-bottom: 14px;
+    }
+    .h-name {
+      font-size: clamp(3.4rem, 7vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.04;
+      margin-bottom: 16px;
+    }
+    .h-typer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.8rem, 1.8vw, 0.92rem);
+      color: var(--muted);
+      min-height: 1.6em;
+      margin-bottom: 20px;
+    }
+    .tcur {
+      display: inline-block;
+      width: 2px; height: 0.95em;
+      background: var(--a2);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .h-creds {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-left: 13px;
+      border-left: 2px solid var(--a1);
+      line-height: 1.85;
+      margin-bottom: 32px;
+    }
+    .h-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-p {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      border: none; border-radius: 10px;
+      color: #fff; font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-p:hover { opacity: 0.86; transform: translateY(-2px); }
+    .btn-g {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid rgba(108,99,255,0.4); border-radius: 10px;
+      color: var(--text); font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-g:hover { border-color: var(--a1); background: rgba(108,99,255,0.09); }
+
+    /* Terminal window */
+    .terminal {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(108,99,255,0.3);
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 16px;
+      background: rgba(16,18,34,0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .td { width: 12px; height: 12px; border-radius: 50%; }
+    .td-r { background: #FF5F56; }
+    .td-y { background: #FFBD2E; }
+    .td-g { background: #27C93F; }
+    .term-bar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.35);
+      margin: 0 auto;
+    }
+    .term-body {
+      background: rgba(6,8,18,0.94);
+      padding: 22px 24px;
+      min-height: 272px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.775rem;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .tc  { color: var(--a2); }
+    .tr  { color: rgba(255,255,255,0.72); }
+    .ts  { color: #27C93F; }
+    .tdim{ color: rgba(255,255,255,0.3); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       ABOUT + STATS
+    ══════════════════════════════════════════════════════════ */
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .about-card { padding: 36px; }
+    .about-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.85;
+    }
+    .about-card p + p { margin-top: 14px; }
+
+    .stats-stack { display: flex; flex-direction: column; gap: 20px; }
+    .stat-card {
+      padding: 26px 24px;
+      text-align: center;
+      cursor: default;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 48px rgba(var(--a1r),0.22), 0 8px 32px rgba(0,0,0,0.35);
+    }
+    .stat-num {
+      font-size: 2.9rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 760px) {
+      .about-wrap { grid-template-columns: 1fr; }
+      .stats-stack { flex-direction: row; flex-wrap: wrap; }
+      .stat-card { flex: 1; min-width: 130px; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       SKILLS — CIRCULAR RINGS
+    ══════════════════════════════════════════════════════════ */
+    .rings-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1020px) { .rings-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 640px)  { .rings-grid { grid-template-columns: repeat(2,1fr); gap: 14px; } }
+
+    .ring-card {
+      padding: 30px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      cursor: default;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .ring-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 52px rgba(var(--a1r),0.24), 0 8px 32px rgba(0,0,0,0.35);
+    }
+    .ring-wrap { position: relative; width: 104px; height: 104px; }
+    .ring-svg {
+      width: 104px; height: 104px;
+      transform: rotate(-90deg);
+      display: block;
+    }
+    .ring-track {
+      fill: none;
+      stroke: rgba(255,255,255,0.06);
+      stroke-width: 7;
+    }
+    .ring-prog {
+      fill: none;
+      stroke-width: 7;
+      stroke-linecap: round;
+      /* r=45 → C = 2π×45 ≈ 282.74 */
+      stroke-dasharray: 282.74;
+      stroke-dashoffset: 282.74;
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.34,1.2,0.64,1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring-prog { transition: none; }
+    }
+    .ring-icon-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ring-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .ring-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: var(--a1);
+      letter-spacing: 0.06em;
+    }
+    .ring-chips {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+    }
+    .rchip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--dim);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       EXPERIENCE — ALTERNATING TIMELINE
+    ══════════════════════════════════════════════════════════ */
+    .tl-wrap {
+      position: relative;
+    }
+    .tl-wrap::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-1px);
+      top: 12px; bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom,
+        var(--a1) 0%,
+        var(--a2) 60%,
+        transparent 100%);
+      border-radius: 2px;
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      margin-bottom: 36px;
+      align-items: start;
+    }
+    /* right items: spacer | dot | card */
+    /* left  items: card  | dot | spacer */
+
+    .tl-dot-col {
+      display: flex;
+      justify-content: center;
+      padding-top: 26px;
+      position: relative;
+      z-index: 2;
+    }
+    .tl-dot {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      border: 3px solid var(--bg-top);
+      flex-shrink: 0;
+    }
+
+    .tl-card {
+      padding: 24px 26px;
+      cursor: default;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .tl-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 52px rgba(var(--a1r),0.2), 0 8px 32px rgba(0,0,0,0.35);
+    }
+    .tl-period {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--a2);
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+    .tl-role {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .tl-org {
+      font-size: 0.8rem;
+      color: var(--a1);
+      margin-bottom: 13px;
+      opacity: 0.9;
+    }
+    .tl-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tl-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .tl-bullets li::before {
+      content: '▸';
+      color: var(--a1);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Mobile timeline */
+    @media (max-width: 720px) {
+      .tl-wrap::before { left: 8px; transform: none; }
+      .tl-row {
+        display: block;
+        padding-left: 34px;
+        position: relative;
+      }
+      .tl-dot-col {
+        position: absolute;
+        left: 0; top: 0;
+        padding-top: 22px;
+        justify-content: flex-start;
+      }
+      .tl-spacer { display: none; }
+      .tl-card { margin-bottom: 0; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       EDUCATION + CERTS
+    ══════════════════════════════════════════════════════════ */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+      margin-bottom: 42px;
+    }
+    .edu-card {
+      padding: 26px;
+      cursor: default;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .edu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 44px rgba(0,212,255,0.15), 0 8px 32px rgba(0,0,0,0.32);
+      border-color: rgba(0,212,255,0.3);
+    }
+    .edu-deg { font-size: 0.93rem; font-weight: 600; margin-bottom: 6px; }
+    .edu-sch { font-size: 0.8rem; color: var(--a1); margin-bottom: 4px; }
+    .edu-per { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+
+    .cert-panel { padding: 32px; }
+    .cert-panel-title { font-size: 1rem; font-weight: 600; margin-bottom: 26px; }
+    .cg { margin-bottom: 22px; }
+    .cg:last-child { margin-bottom: 0; }
+    .cg-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--a2);
+      margin-bottom: 10px;
+    }
+    .cert-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cert-chip {
+      font-size: 0.77rem;
+      color: var(--muted);
+      background: rgba(var(--a1r),0.07);
+      border: 1px solid rgba(var(--a1r),0.2);
+      border-radius: 6px;
+      padding: 5px 12px;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════════════════════ */
+    #contact { padding-bottom: 88px; }
+    .contact-panel {
+      padding: 56px 60px;
+      text-align: center;
+    }
+    .contact-panel p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.88;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+    .clinks {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .clink {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 24px;
+      background: rgba(var(--a1r),0.07);
+      border: 1px solid rgba(var(--a1r),0.25);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.22s, color 0.22s, background 0.22s, box-shadow 0.22s;
+    }
+    .clink:hover {
+      border-color: var(--a1);
+      color: var(--text);
+      background: rgba(var(--a1r),0.14);
+      box-shadow: 0 0 22px rgba(var(--a1r),0.2);
+    }
+    .cloc {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--dim);
+    }
+    @media (max-width: 600px) {
+      .contact-panel { padding: 36px 24px; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════════════ */
+    footer {
+      border-top: 1px solid rgba(var(--a1r),0.14);
+      padding: 26px 0;
+      position: relative; z-index: 1;
+      text-align: center;
+    }
+    footer p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--dim);
+    }
+
+    /* ── Inline SVG icon helper ───────────────────────────────── */
+    .ico {
+      width: 17px; height: 17px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Orbs -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- Hidden SVG gradient defs (shared across all ring SVGs) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="#6C63FF"/>
+        <stop offset="100%" stop-color="#00D4FF"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ── Nav ─────────────────────────────────────────────────── -->
+  <nav class="topnav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-row">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <div class="logo-pill" aria-hidden="true">LAB</div>
+        <span class="logo-label">Loretta A. Bruku</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about"      data-sec="about">About</a></li>
+        <li><a href="#skills"     data-sec="skills">Skills</a></li>
+        <li><a href="#experience" data-sec="experience">Experience</a></li>
+        <li><a href="#education"  data-sec="education">Education</a></li>
+        <li><a href="#contact"    data-sec="contact">Contact</a></li>
+      </ul>
+      <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" onclick="openDrawer()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="drawer-mask" id="drawerMask" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer" role="dialog" aria-label="Navigation menu">
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">&times;</button>
+    <a href="#about"      onclick="closeDrawer()">About</a>
+    <a href="#skills"     onclick="closeDrawer()">Skills</a>
+    <a href="#experience" onclick="closeDrawer()">Experience</a>
+    <a href="#education"  onclick="closeDrawer()">Education</a>
+    <a href="#contact"    onclick="closeDrawer()">Contact</a>
+  </div>
+
+  <main>
+
+  <!-- ══════════════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: name + text + CTAs -->
+        <div class="fu" style="transition-delay:0s">
+          <p class="h-eyebrow">// data analytics professional</p>
+          <h1 class="h-name grad-text">Loretta Ampomah Bruku</h1>
+          <p class="h-typer" id="heroTyper" aria-label="Turning complex data into decisions that drive business value">
+            <span class="tcur" aria-hidden="true"></span>
+          </p>
+          <div class="h-creds">
+            MSc Information Technology with Project Management<br/>
+            CII Chartered Insurance Diploma Candidate
+          </div>
+          <div class="h-btns">
+            <a href="#experience" class="btn-p">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              View Experience
+            </a>
+            <a href="#contact" class="btn-g">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: terminal window -->
+        <div class="terminal fu" style="transition-delay:0.18s" aria-label="Interactive terminal showing professional overview">
+          <div class="term-bar">
+            <span class="td td-r" aria-hidden="true"></span>
+            <span class="td td-y" aria-hidden="true"></span>
+            <span class="td td-g" aria-hidden="true"></span>
+            <span class="term-bar-title">portfolio.sh — zsh</span>
+          </div>
+          <div class="term-body" id="termBody" aria-live="polite" aria-atomic="false">
+            <span class="tdim">Last login: Fri Jun 27 2026 on ttys001</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="container">
+      <p class="sec-tag fu">// about</p>
+      <h2 class="sec-heading grad-text fu">About Me</h2>
+      <div class="about-wrap">
+
+        <div class="glass about-card fu">
+          <p>Results-driven Data Analytics Professional with 2+ years of dedicated analytics experience and a decade of high-stakes, data-intensive work in financial services.</p>
+          <p>Combines hands-on expertise in data wrangling, statistical analysis, dashboard development, and insight communication with deep domain knowledge in risk, insurance, and corporate finance.</p>
+          <p>Currently enhancing technical skills through an MSc in IT with Project Management, applying academic learning directly to real-world analytics challenges.</p>
+        </div>
+
+        <div class="stats-stack">
+          <div class="glass stat-card fu" style="transition-delay:0.05s">
+            <div class="stat-num grad-text" data-target="10" data-sfx="+">0+</div>
+            <div class="stat-lbl">Years in Finance &amp; Analytics</div>
+          </div>
+          <div class="glass stat-card fu" style="transition-delay:0.12s">
+            <div class="stat-num grad-text" data-target="30" data-sfx="+">0+</div>
+            <div class="stat-lbl">Corporate Clients Managed</div>
+          </div>
+          <div class="glass stat-card fu" style="transition-delay:0.19s">
+            <div class="stat-num grad-text" data-target="5" data-sfx="+">0+</div>
+            <div class="stat-lbl">Professional Certifications</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SKILLS — CIRCULAR RINGS
+  ══════════════════════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="container">
+      <p class="sec-tag fu">// technical skills</p>
+      <h2 class="sec-heading grad-text fu">Tools &amp; Technologies</h2>
+      <div class="rings-grid">
+
+        <!-- Python -->
+        <div class="glass ring-card fu" style="transition-delay:0s">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-label="Python proficiency ring" role="img">
+              <circle class="ring-track" cx="50" cy="50" r="45"/>
+              <circle class="ring-prog" id="rp1" cx="50" cy="50" r="45" stroke="url(#rg)" data-fill="0.87"/>
+            </svg>
+            <div class="ring-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+          </div>
+          <p class="ring-name">Python</p>
+          <p class="ring-cat">Data Science</p>
+          <div class="ring-chips">
+            <span class="rchip">Pandas</span><span class="rchip">NumPy</span>
+            <span class="rchip">Matplotlib</span><span class="rchip">Seaborn</span><span class="rchip">EDA</span>
+          </div>
+        </div>
+
+        <!-- SQL -->
+        <div class="glass ring-card fu" style="transition-delay:0.08s">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-label="SQL proficiency ring" role="img">
+              <circle class="ring-track" cx="50" cy="50" r="45"/>
+              <circle class="ring-prog" id="rp2" cx="50" cy="50" r="45" stroke="url(#rg)" data-fill="0.81"/>
+            </svg>
+            <div class="ring-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                stroke="#00D4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </div>
+          </div>
+          <p class="ring-name">SQL &amp; Databases</p>
+          <p class="ring-cat">Data Engineering</p>
+          <div class="ring-chips">
+            <span class="rchip">BigQuery</span><span class="rchip">MySQL</span>
+            <span class="rchip">ETL</span><span class="rchip">Joins</span>
+          </div>
+        </div>
+
+        <!-- Power BI / Tableau -->
+        <div class="glass ring-card fu" style="transition-delay:0.16s">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-label="Power BI and Tableau proficiency ring" role="img">
+              <circle class="ring-track" cx="50" cy="50" r="45"/>
+              <circle class="ring-prog" id="rp3" cx="50" cy="50" r="45" stroke="url(#rg)" data-fill="0.87"/>
+            </svg>
+            <div class="ring-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                stroke="#6C63FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6"  y1="20" x2="6"  y2="14"/>
+              </svg>
+            </div>
+          </div>
+          <p class="ring-name">Power BI / Tableau</p>
+          <p class="ring-cat">Data Visualisation</p>
+          <div class="ring-chips">
+            <span class="rchip">DAX</span><span class="rchip">KPI Dashboards</span>
+            <span class="rchip">Data Modelling</span>
+          </div>
+        </div>
+
+        <!-- Advanced Excel -->
+        <div class="glass ring-card fu" style="transition-delay:0.24s">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-label="Advanced Excel proficiency ring" role="img">
+              <circle class="ring-track" cx="50" cy="50" r="45"/>
+              <circle class="ring-prog" id="rp4" cx="50" cy="50" r="45" stroke="url(#rg)" data-fill="0.93"/>
+            </svg>
+            <div class="ring-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="16" y2="17"/>
+              </svg>
+            </div>
+          </div>
+          <p class="ring-name">Advanced Excel</p>
+          <p class="ring-cat">Business Analytics</p>
+          <div class="ring-chips">
+            <span class="rchip">PivotTables</span><span class="rchip">Power Query</span>
+            <span class="rchip">Forecasting</span><span class="rchip">VLOOKUP</span>
+          </div>
+        </div>
+
+        <!-- Project Management -->
+        <div class="glass ring-card fu" style="transition-delay:0.32s">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-label="Project Management proficiency ring" role="img">
+              <circle class="ring-track" cx="50" cy="50" r="45"/>
+              <circle class="ring-prog" id="rp5" cx="50" cy="50" r="45" stroke="url(#rg)" data-fill="0.85"/>
+            </svg>
+            <div class="ring-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+          </div>
+          <p class="ring-name">Project Management</p>
+          <p class="ring-cat">Delivery &amp; Agile</p>
+          <div class="ring-chips">
+            <span class="rchip">Agile</span><span class="rchip">PRINCE2</span>
+            <span class="rchip">Stakeholder Mgmt</span><span class="rchip">Scoping</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       EXPERIENCE — ALTERNATING TIMELINE
+  ══════════════════════════════════════════════════════════ -->
+  <section id="experience">
+    <div class="container">
+      <p class="sec-tag fu">// experience</p>
+      <h2 class="sec-heading grad-text fu">Professional Journey</h2>
+      <div class="tl-wrap">
+
+        <!-- 1 — RIGHT -->
+        <div class="tl-row fu">
+          <div class="tl-spacer"></div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div>
+            <div class="glass tl-card">
+              <span class="tl-period">Jan 2024 – Present</span>
+              <p class="tl-role">Data Analytics &amp; Business Intelligence Specialist</p>
+              <p class="tl-org">University of the West of Scotland &nbsp;·&nbsp; Glasgow, Scotland, UK — MSc Applied Project</p>
+              <ul class="tl-bullets">
+                <li>Designed end-to-end analytics projects, translating raw datasets into structured insights and decision-support outputs.</li>
+                <li>Built interactive dashboards and visualisations using Python (Matplotlib, Seaborn) and Excel to communicate findings to non-technical stakeholders.</li>
+                <li>Applied statistical modelling — regression analysis, trend forecasting, and correlation — to identify patterns in financial and operational datasets.</li>
+                <li>Used SQL to extract, transform, and load data; automated reporting pipelines to reduce manual processing time.</li>
+                <li>Conducted EDA on structured datasets from the insurance and finance sectors, generating actionable recommendations.</li>
+                <li>Delivered analytics deliverables on schedule using Agile / PRINCE2 methodologies.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 — LEFT -->
+        <div class="tl-row fu">
+          <div>
+            <div class="glass tl-card">
+              <span class="tl-period">Sept 2017 – Dec 2023</span>
+              <p class="tl-role">Senior Client Relations &amp; Data Officer</p>
+              <p class="tl-org">A Insurance Co. (Gh.) Ltd. &nbsp;·&nbsp; Accra, Ghana</p>
+              <ul class="tl-bullets">
+                <li>Led data-driven portfolio management for 30+ high-value corporate clients across risk, compliance, and operational workflows.</li>
+                <li>Developed Excel dashboards with PivotTables, Power Query, and dynamic charts for real-time monitoring and executive reporting.</li>
+                <li>Analysed portfolio data to identify coverage gaps, risk trends, and cross-sell opportunities — influencing renewal strategy and revenue retention.</li>
+                <li>Built reconciliation models to resolve claims discrepancies and improve data accuracy.</li>
+                <li>Designed data collection frameworks for risk assessments, feeding structured data into underwriting decision models.</li>
+                <li>Automated commission reconciliation for travel insurance agents, reducing manual effort and error rate.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-spacer"></div>
+        </div>
+
+        <!-- 3 — RIGHT -->
+        <div class="tl-row fu">
+          <div class="tl-spacer"></div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div>
+            <div class="glass tl-card">
+              <span class="tl-period">Sept 2016 – Aug 2017</span>
+              <p class="tl-role">Marketing &amp; Data Executive</p>
+              <p class="tl-org">RN Insurance Ghana Limited &nbsp;·&nbsp; Accra, Ghana</p>
+              <ul class="tl-bullets">
+                <li>Analysed client requirements and market data to tailor insurance solutions, supporting a data-informed business development approach.</li>
+                <li>Tracked and reported on sales pipeline metrics, client acquisition rates, and proposal conversion ratios for revenue forecasting.</li>
+                <li>Managed client data records, ensuring accuracy and consistency for ongoing analysis and reporting.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 — LEFT -->
+        <div class="tl-row fu">
+          <div>
+            <div class="glass tl-card">
+              <span class="tl-period">Oct 2015 – Aug 2016</span>
+              <p class="tl-role">Insurance Underwriter</p>
+              <p class="tl-org">RN Insurance Ghana Limited &nbsp;·&nbsp; Accra, Ghana</p>
+              <ul class="tl-bullets">
+                <li>Assessed and quantified risk profiles using structured data inputs, preparing underwriting quotations based on data-driven evaluation criteria.</li>
+                <li>Maintained and validated policy data within the underwriting system for compliance and completeness.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-spacer"></div>
+        </div>
+
+        <!-- 5 — RIGHT -->
+        <div class="tl-row fu">
+          <div class="tl-spacer"></div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div>
+            <div class="glass tl-card">
+              <span class="tl-period">Oct 2014 – Jul 2015</span>
+              <p class="tl-role">Direct Sales &amp; Data Support Officer</p>
+              <p class="tl-org">SA Company Limited &nbsp;·&nbsp; Accra, Ghana</p>
+              <ul class="tl-bullets">
+                <li>Supported client acquisition initiatives through data-backed proposal development and record maintenance.</li>
+                <li>Maintained accurate client and policy databases, supporting operational reporting and administrative analytics.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       EDUCATION + CERTIFICATIONS
+  ══════════════════════════════════════════════════════════ -->
+  <section id="education">
+    <div class="container">
+      <p class="sec-tag fu">// education &amp; certifications</p>
+      <h2 class="sec-heading grad-text fu">Qualifications</h2>
+
+      <div class="edu-grid">
+        <div class="glass edu-card fu">
+          <p class="edu-deg">MSc Information Technology with Project Management</p>
+          <p class="edu-sch">University of the West of Scotland, UK</p>
+          <p class="edu-per">Jan 2026 – Present</p>
+        </div>
+        <div class="glass edu-card fu" style="transition-delay:0.08s">
+          <p class="edu-deg">BSc Business Administration (Insurance)</p>
+          <p class="edu-sch">University of Ghana Business School</p>
+          <p class="edu-per">Aug 2010 – Jun 2014</p>
+        </div>
+        <div class="glass edu-card fu" style="transition-delay:0.16s">
+          <p class="edu-deg">West African Senior School Certificate (WASSCE)</p>
+          <p class="edu-sch">Yaa Asantewaa Girls' Senior High School, Ghana</p>
+          <p class="edu-per">Sept 2006 – Jun 2009</p>
+        </div>
+      </div>
+
+      <div class="glass cert-panel fu">
+        <p class="cert-panel-title">Certifications &amp; Professional Development</p>
+        <div class="cg">
+          <p class="cg-lbl">Analytics &amp; Technology</p>
+          <div class="cert-chips">
+            <span class="cert-chip">Data Analytics Training — SIIMT University College</span>
+            <span class="cert-chip">ALX Virtual Assistant &amp; Digital Tools Program</span>
+            <span class="cert-chip">MSc IT with Project Management (In Progress)</span>
+          </div>
+        </div>
+        <div class="cg">
+          <p class="cg-lbl">Finance &amp; Insurance (CII)</p>
+          <div class="cert-chips">
+            <span class="cert-chip">CII Level 3 Certificate in Insurance</span>
+            <span class="cert-chip">CII Diploma — 95 Credits (Completion Pending)</span>
+            <span class="cert-chip">CII Member</span>
+          </div>
+        </div>
+        <div class="cg">
+          <p class="cg-lbl">Specialist Industry Training</p>
+          <div class="cert-chips">
+            <span class="cert-chip">Credit Insurance — Coface West Africa</span>
+            <span class="cert-chip">Bonds &amp; Financial Guarantees — WAICA Re</span>
+            <span class="cert-chip">Market Training: Bonds &amp; Guarantees — Visal Re</span>
+            <span class="cert-chip">Insurance Accounting — GN Re &amp; Afro-Asian</span>
+            <span class="cert-chip">Gender-Lens Financial Solutions — IFC</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <p class="sec-tag fu" style="text-align:center">// contact</p>
+      <h2 class="sec-heading grad-text fu" style="text-align:center">Let's Connect</h2>
+      <div class="glass contact-panel fu">
+        <p>Open to data analytics roles, freelance projects, and collaborations where data drives real decisions. Feel free to reach out through any of the channels below.</p>
+        <div class="clinks">
+          <a href="mailto:lorettabruku@gmail.com" class="clink" aria-label="Send email to lorettabruku@gmail.com">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            lorettabruku@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/loretta-bruku-89ab2354" target="_blank" rel="noopener noreferrer" class="clink" aria-label="LinkedIn profile">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            linkedin.com/in/loretta-bruku-89ab2354
+          </a>
+        </div>
+        <div class="cloc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Glasgow, Scotland, UK
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Loretta Ampomah Bruku &nbsp;·&nbsp; Data Analytics Professional</p>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════════════════ -->
+  <script>
+  (function () {
+    'use strict';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ── 1. MOBILE DRAWER ──────────────────────────────────── */
+    window.openDrawer = function () {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerMask').classList.add('open');
+      document.getElementById('burgerBtn').setAttribute('aria-expanded', 'true');
+    };
+    window.closeDrawer = function () {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerMask').classList.remove('open');
+      document.getElementById('burgerBtn').setAttribute('aria-expanded', 'false');
+    };
+
+    /* ── 2. SCROLL FADE-UP ─────────────────────────────────── */
+    const fuEls = document.querySelectorAll('.fu');
+    if (reduced) {
+      fuEls.forEach(el => el.classList.add('vis'));
+    } else {
+      const fuObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('vis'), i * 65);
+            fuObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.09 });
+      fuEls.forEach(el => fuObs.observe(el));
+    }
+
+    /* ── 3. ACTIVE NAV ON SCROLL ───────────────────────────── */
+    const navAs = document.querySelectorAll('.nav-links a[data-sec]');
+    const secs  = document.querySelectorAll('section[id]');
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAs.forEach(a => a.classList.toggle('active', a.dataset.sec === entry.target.id));
+        }
+      });
+    }, { rootMargin: '-32% 0px -58% 0px' });
+    secs.forEach(s => navObs.observe(s));
+
+    /* ── 4. HERO TYPEWRITER ────────────────────────────────── */
+    (function () {
+      const el = document.getElementById('heroTyper');
+      if (!el) return;
+      const phrases = [
+        'Turning complex data into decisions that drive business value.',
+        'Python · SQL · Power BI · Advanced Excel · Statistics.',
+        '10+ years in Financial Services & Analytics.',
+      ];
+      if (reduced) { el.textContent = phrases[0]; return; }
+      let pi = 0, ci = 0, del = false;
+      const cur = '<span class="tcur" aria-hidden="true"></span>';
+      function tick() {
+        const p = phrases[pi];
+        if (!del) {
+          ci++;
+          el.innerHTML = p.slice(0, ci) + cur;
+          if (ci >= p.length) { del = true; return setTimeout(tick, 2300); }
+          setTimeout(tick, 44);
+        } else {
+          ci--;
+          el.innerHTML = p.slice(0, ci) + cur;
+          if (ci <= 0) {
+            del = false;
+            pi = (pi + 1) % phrases.length;
+            return setTimeout(tick, 360);
+          }
+          setTimeout(tick, 24);
+        }
+      }
+      tick();
+    })();
+
+    /* ── 5. TERMINAL ANIMATION ─────────────────────────────── */
+    (function () {
+      const body = document.getElementById('termBody');
+      if (!body) return;
+
+      const script = [
+        { cls: 'tc',   text: '> whoami' },
+        { cls: 'tr',   text: 'Loretta Ampomah Bruku ── Data Analytics Professional' },
+        { cls: 'tc',   text: '> cat credentials.txt' },
+        { cls: 'tr',   text: 'MSc IT with Project Management  ·  CII Diploma Candidate' },
+        { cls: 'tc',   text: '> ls ./skills/' },
+        { cls: 'tr',   text: 'python/   sql/   power-bi/   excel/   statistics/   agile/' },
+        { cls: 'tc',   text: '> ./deploy --portfolio' },
+        { cls: 'ts',   text: '[████████████████████] Portfolio online ✓' },
+      ];
+
+      if (reduced) {
+        script.forEach(l => {
+          const sp = document.createElement('span');
+          sp.className = l.cls;
+          sp.textContent = l.text;
+          body.appendChild(sp);
+          body.appendChild(document.createElement('br'));
+        });
+        return;
+      }
+
+      let li = 0, ci = 0;
+
+      function type() {
+        if (li >= script.length) return;
+        const line = script[li];
+        if (ci === 0) {
+          const wrap = document.createElement('span');
+          wrap.id = 'tl' + li;
+          wrap.className = line.cls;
+          body.appendChild(wrap);
+        }
+        const el = document.getElementById('tl' + li);
+        if (el) el.textContent += line.text[ci];
+        ci++;
+        if (ci >= line.text.length) {
+          body.appendChild(document.createElement('br'));
+          body.scrollTop = body.scrollHeight;
+          li++; ci = 0;
+          const pause = script[li - 1].cls === 'tc' ? 480 : 260;
+          return setTimeout(type, pause);
+        }
+        const speed = line.cls === 'tc' ? 46 : 18;
+        setTimeout(type, speed);
+      }
+
+      setTimeout(type, 900);
+    })();
+
+    /* ── 6. COUNTER ANIMATION ──────────────────────────────── */
+    (function () {
+      const counters = document.querySelectorAll('[data-target]');
+      if (reduced) {
+        counters.forEach(c => { c.textContent = c.dataset.target + (c.dataset.sfx || ''); });
+        return;
+      }
+      const cObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el   = entry.target;
+          const tgt  = parseInt(el.dataset.target);
+          const sfx  = el.dataset.sfx || '';
+          const dur  = 1100, step = 14;
+          const n    = Math.ceil(dur / step);
+          let i = 0;
+          const t = setInterval(() => {
+            i++;
+            el.textContent = Math.round((i / n) * tgt) + sfx;
+            if (i >= n) { el.textContent = tgt + sfx; clearInterval(t); }
+          }, step);
+          cObs.unobserve(el);
+        });
+      }, { threshold: 0.7 });
+      counters.forEach(c => cObs.observe(c));
+    })();
+
+    /* ── 7. CIRCULAR RING ANIMATION ────────────────────────── */
+    (function () {
+      const C = 2 * Math.PI * 45; // ≈ 282.74
+      const rings = document.querySelectorAll('.ring-prog[data-fill]');
+      if (reduced) {
+        rings.forEach(r => {
+          r.style.strokeDashoffset = C * (1 - parseFloat(r.dataset.fill));
+        });
+        return;
+      }
+      const rObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.style.strokeDashoffset = C * (1 - parseFloat(el.dataset.fill));
+          rObs.unobserve(el);
+        });
+      }, { threshold: 0.45 });
+      rings.forEach(r => rObs.observe(r));
+    })();
+
+  })();
+  </script>
+</body>
+</html>
